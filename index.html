@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>不干正事儿 · 星球专属导航页</title>
+  <style>
+    :root {
+      --bg-canvas: #F6F7F5;
+      --bg-surface: #FFFFFF;
+      --brand-pine: #0F241D;
+      --accent-copper: #A86A38;
+      --accent-copper-text: #8B5325;
+      --ink-primary: #18211E;
+      --ink-muted: #55615C;
+      --border-hairline: #DFE4E0;
+      --bg-subtle: #F0F3F0;
+      --border-hover: #BAC4BD;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-copper);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 顶部深松绿品牌横幅 */
+    .brand-banner {
+      background-color: var(--brand-pine);
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--accent-copper);
+      padding: 28px 0;
+    }
+
+    .brand-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(168, 106, 56, 0.55);
+      border-radius: 4px;
+      color: var(--accent-copper);
+      margin-top: 2px;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+    }
+
+    .brand-subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: #C9D2CE;
+    }
+
+    .brand-cta {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background-color: var(--accent-copper);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--accent-copper);
+      border-radius: 4px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .brand-cta:hover {
+      background-color: var(--accent-copper-text);
+      border-color: var(--accent-copper-text);
+    }
+
+    .brand-cta:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+
+    /* 主体区域 */
+    main {
+      padding: 32px 0 48px;
+    }
+
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink-primary);
+    }
+
+    .section-note {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* 模块一：3步横向网格条 */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      padding: 16px;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .step-index {
+      flex: 0 0 auto;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-copper-text);
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink-primary);
+    }
+
+    .step-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    /* 模块二：过滤与检索工具条 */
+    .filter-toolbar {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-hover);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--brand-pine);
+      border-color: var(--brand-pine);
+      color: #FFFFFF;
+    }
+
+    .filter-count {
+      font-size: 12px;
+      opacity: 0.78;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-field {
+      position: relative;
+      flex: 1 1 320px;
+      min-width: 0;
+      max-width: 480px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--ink-muted);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 6px 72px 6px 36px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      font-size: 14px;
+      color: var(--ink-primary);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-input:focus {
+      background-color: var(--bg-surface);
+      border-color: var(--accent-copper);
+      outline: none;
+    }
+
+    .search-input:focus-visible {
+      outline: 2px solid var(--accent-copper);
+      outline-offset: 1px;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 6px;
+      padding: 4px 8px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 3px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .search-clear-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--ink-primary);
+    }
+
+    .search-clear-btn[hidden] {
+      display: none;
+    }
+
+    .result-status {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* 20+ 条目平铺网格 */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .item-card {
+      min-width: 0;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .item-card:hover {
+      border-color: var(--accent-copper);
+      background-color: #FAFBF9;
+    }
+
+    .item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .item-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent-copper-text);
+    }
+
+    .item-badge-prompt {
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .item-title {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink-primary);
+    }
+
+    .item-summary {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .item-footer {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .item-audience {
+      min-width: 0;
+      flex: 1 1 auto;
+      font-size: 12px;
+      color: var(--ink-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .item-detail-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      background-color: var(--bg-surface);
+      color: var(--accent-copper-text);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .item-card:hover .item-detail-btn,
+    .item-detail-btn:hover {
+      border-color: var(--accent-copper);
+      background-color: var(--bg-subtle);
+    }
+
+    /* 空状态 */
+    .empty-state {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      padding: 32px 24px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .empty-copy {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    .empty-reset-btn {
+      padding: 7px 14px;
+      background-color: var(--brand-pine);
+      color: #FFFFFF;
+      border: 1px solid var(--brand-pine);
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .empty-reset-btn:hover {
+      background-color: #17362C;
+    }
+
+    /* 模块三：新人防踩坑 3 条底线 */
+    .guardrails-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .guardrail-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-copper);
+      border-radius: 4px;
+      padding: 16px;
+    }
+
+    .guardrail-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      color: var(--accent-copper-text);
+    }
+
+    .guardrail-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .guardrail-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    /* 页脚 */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding: 20px 0 32px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* 原生 <dialog> 详情弹窗 */
+    dialog.detail-dialog {
+      width: min(680px, calc(100vw - 32px));
+      max-height: calc(100vh - 48px);
+      margin: auto;
+      padding: 0;
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+    }
+
+    dialog.detail-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog.detail-dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog.detail-dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background-color: rgba(15, 36, 29, 0.48);
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .dialog-title-wrap {
+      min-width: 0;
+    }
+
+    .dialog-tag-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink-primary);
+    }
+
+    .dialog-close-btn {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .dialog-close-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--ink-primary);
+      background-color: var(--bg-subtle);
+    }
+
+    .dialog-body {
+      padding: 20px 24px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .dialog-block-label {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .dialog-summary {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .dialog-steps {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--ink-primary);
+      line-height: 1.65;
+    }
+
+    .dialog-steps li + li {
+      margin-top: 6px;
+    }
+
+    .dialog-tip {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-copper);
+      border-radius: 4px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .dialog-tip strong {
+      color: var(--accent-copper-text);
+      font-weight: 600;
+    }
+
+    .prompt-section {
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      background-color: var(--bg-canvas);
+      overflow: hidden;
+    }
+
+    .prompt-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .prompt-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: var(--accent-copper);
+      color: #FFFFFF;
+      border: 1px solid var(--accent-copper);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--accent-copper-text);
+      border-color: var(--accent-copper-text);
+    }
+
+    .copy-btn.is-copied {
+      background-color: var(--brand-pine);
+      border-color: var(--brand-pine);
+    }
+
+    .prompt-text {
+      margin: 0;
+      padding: 14px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--ink-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: all;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .brand-banner {
+        padding: 20px 0;
+      }
+
+      .brand-title {
+        font-size: 26px;
+      }
+
+      .brand-cta {
+        width: 100%;
+        justify-content: center;
+      }
+
+      main {
+        padding: 24px 0 36px;
+      }
+
+      .steps-grid,
+      .catalog-grid,
+      .guardrails-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .search-field {
+        flex: 1 1 100%;
+        max-width: none;
+      }
+
+      .dialog-header {
+        padding: 16px;
+      }
+
+      .dialog-body {
+        padding: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="brand-banner">
+    <div class="container brand-inner">
+      <div class="brand-left">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+            <path d="M9 9h6v6H9z"></path>
+            <path d="M4 12h5"></path>
+            <path d="M15 12h5"></path>
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <h1 class="brand-title">不干正事儿</h1>
+          <p class="brand-subtitle">非技术普通人的 AI 偷懒、省钱与轻变现工具箱</p>
+        </div>
+      </div>
+      <a class="brand-cta" href="https://wx.zsxq.com/group/51121214812114" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 3h6v6"></path>
+          <path d="M10 14L21 3"></path>
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+        </svg>
+        <span>进入知识星球</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 模块一：进圈前 3 分钟 -->
+    <section class="section" aria-labelledby="onboarding-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="onboarding-heading">进圈前 3 分钟</h2>
+        <p class="section-note">先跑通 1 件手头杂活，再决定要不要往深里学</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-panel">
+          <div class="step-head">
+            <span class="step-index">1</span>
+            <h3 class="step-title">下载置顶「军火库 v2.0.zip」并解压</h3>
+          </div>
+          <p class="step-desc">把置顶压缩包解压到桌面独立文件夹，直接拿到新手沙盒、离线网页工具、10 套规则模板、6 套技能包和 5 个效率脚本。</p>
+        </article>
+        <article class="step-panel">
+          <div class="step-head">
+            <span class="step-index">2</span>
+            <h3 class="step-title">拖入沙盒或双击「04」离线工具</h3>
+          </div>
+          <p class="step-desc">把「00-先看我-3分钟新手村沙盒」整个拖进聊天窗发口令，或直接鼠标双击「04」盒子里的离线 HTML 工具立即使用。</p>
+        </article>
+        <article class="step-panel">
+          <div class="step-head">
+            <span class="step-index">3</span>
+            <h3 class="step-title">跑通首份作品并晒到 #作业打卡#</h3>
+          </div>
+          <p class="step-desc">3 分钟产出你的第一份本地账单可视化看板或文案合规体检结果，截图发到圈内作业区领取实战反馈。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 模块二：按场景速查：口令、好物与军火库 -->
+    <section class="section" aria-labelledby="catalog-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="catalog-heading">按场景速查：口令、好物与军火库</h2>
+        <p class="section-note">点击任意条目打开详细步骤，口令支持一键复制</p>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="toolbar-top">
+          <div class="filter-tabs" role="group" aria-label="按内容分类筛选" id="category-tabs"></div>
+        </div>
+        <div class="search-row">
+          <div class="search-field">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="M21 21l-4.35-4.35"></path>
+              </svg>
+            </span>
+            <label for="search-input" class="sr-only">搜索口令、好物或军火库关键词</label>
+            <input
+              id="search-input"
+              class="search-input"
+              type="search"
+              placeholder="搜关键词：账单、PDF、简历、接单、漫剧、防乱码..."
+              autocomplete="off"
+            >
+            <button type="button" id="search-clear-btn" class="search-clear-btn" hidden>清空</button>
+          </div>
+          <div class="result-status" id="result-status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="catalog-grid"></div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-copy">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <span>没有找到匹配条目，试试清空关键词</span>
+        </div>
+        <button type="button" class="empty-reset-btn" id="empty-reset-btn">清空关键词并重置</button>
+      </div>
+    </section>
+
+    <!-- 模块三：新人防踩坑 3 条底线 -->
+    <section class="section" aria-labelledby="guardrails-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="guardrails-heading">新人防踩坑 3 条底线</h2>
+      </div>
+      <div class="guardrails-grid">
+        <article class="guardrail-panel">
+          <div class="guardrail-head">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <h3 class="guardrail-title">不删原文件只存副本</h3>
+          </div>
+          <p class="guardrail-desc">测试或批量归档前，先复制一份材料放进桌面新文件夹。原件永远不动，让 AI 先交出只读清单再确认执行。</p>
+        </article>
+        <article class="guardrail-panel">
+          <div class="guardrail-head">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M4.93 4.93l14.14 14.14"></path>
+            </svg>
+            <h3 class="guardrail-title">不碰灰产与非官方工具</h3>
+          </div>
+          <p class="guardrail-desc">优先使用开源免费软件、官方个人免费额度与本地离线 HTML 工具，远离来路不明的代办渠道或未授权软件。</p>
+        </article>
+        <article class="guardrail-panel">
+          <div class="guardrail-head">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <h3 class="guardrail-title">先跑通 1 件杂活再谈复杂进阶</h3>
+          </div>
+          <p class="guardrail-desc">不用一口气啃完所有教程。先用 3 分钟沙盒或一张账单跑通首个真实成果，再按需逐步解锁脚本和技能包。</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>不干正事儿 · Echo 原创工具箱</span>
+      <span>单文件离线可用 · 所有口令与工具均以本地安全为先</span>
+    </footer>
+  </main>
+
+  <dialog id="detail-dialog" class="detail-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div class="dialog-title-wrap">
+        <div class="dialog-tag-row">
+          <span class="item-tag" id="dialog-tag"></span>
+          <span class="section-note" id="dialog-audience"></span>
+        </div>
+        <h2 class="dialog-title" id="dialog-title"></h2>
+      </div>
+      <button type="button" class="dialog-close-btn" id="dialog-close-btn" aria-label="关闭弹窗">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div>
+        <p class="dialog-block-label">核心用途与痛点解决</p>
+        <p class="dialog-summary" id="dialog-summary"></p>
+      </div>
+      <div>
+        <p class="dialog-block-label" id="dialog-steps-label">操作与使用步骤</p>
+        <ol class="dialog-steps" id="dialog-steps"></ol>
+      </div>
+      <div class="prompt-section" id="dialog-prompt-section" hidden>
+        <div class="prompt-bar">
+          <span class="prompt-label" id="dialog-prompt-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="dialog-prompt-heading">完整可复制中文口令</span>
+          </span>
+          <button type="button" class="copy-btn" id="copy-prompt-btn">复制口令</button>
+        </div>
+        <pre class="prompt-text" id="dialog-prompt-text"></pre>
+      </div>
+      <div class="dialog-tip" id="dialog-tip" hidden></div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var CATEGORIES = [
+        { id: "all", label: "全部" },
+        { id: "prompts", label: "偷懒口令卡" },
+        { id: "savings", label: "省钱好物库" },
+        { id: "freelance", label: "接小单实战" },
+        { id: "armory", label: "军火库5大盒子" },
+        { id: "columns", label: "4大系统专栏" }
+      ];
+
+      var ITEMS = [
+        /* ===== 5 张 #偷懒口令卡#（100% 源自 07-原创偷懒口令卡与省钱好物库/01~05.txt） ===== */
+        {
+          id: "prompt-01",
+          category: "prompts",
+          tag: "#偷懒口令卡#",
+          title: "01｜账单秒变本地私密可视化看板",
+          summary: "不用把微信、支付宝账单传到网上图表网站。交给本地 AI 一句话生成断网也能双击查看的消费看板，自带占比圆环图、月度趋势和大额标红。",
+          audience: "适用：想安全理清个人/家庭年度账单的人",
+          steps: [
+            "把微信或支付宝导出的账单表格放进桌面新文件夹；",
+            "用本地 AI 打开该文件夹，复制下方完整口令发送；",
+            "生成后直接双击 HTML 网页文件查看，数据全程不离电脑。"
+          ],
+          promptLabel: "完整可复制中文口令",
+          prompt: "请先只读查看当前文件夹里的账单表格结构，不要修改原表格。帮我生成一个完全离线可用的单文件 HTML 本地私密消费看板，用柔和清新的卡片排版，必须包含三块内容：1. 各类支出占比圆环图与金额排行；2. 按月变化的收支趋势折线图；3. 单笔超过五百元的大额消费自动标红提醒列表。所有数据直接内嵌在本地网页中，不联网、不调用外部接口，做完告诉我文件名。",
+          tip: "星球防踩坑提醒：第一次测试建议先放最近一个月的账单副本，跑通顺眼后再把全年表格放进去合并统计。",
+          keywords: "账单 消费 看板 图表 私密 离线 微信 支付宝 csv"
+        },
+        {
+          id: "prompt-02",
+          category: "prompts",
+          tag: "#偷懒口令卡#",
+          title: "02｜十年杂乱桌面安全一键归类",
+          summary: "桌面和下载文件夹堆了几百个截图、合同、压缩包？让本地 AI 先只读盘点出分类清单，等你明确回复同意再移动，遇重名自动留双份。",
+          audience: "适用：桌面与下载文件夹爆满的办公族",
+          steps: [
+            "在桌面或下载目录选好待整理文件夹（建议先拿副本测试）；",
+            "让本地 AI 进入该文件夹，发送下方安全整理口令；",
+            "先核对 AI 列出的盘点清单与大文件报告，确认无误后再回复“同意执行”。"
+          ],
+          promptLabel: "完整可复制中文口令",
+          prompt: "请先对当前文件夹进行只读扫描，不要移动、重命名或删除任何文件！先给我列一份清晰的盘点清单和分类方案：按「年份」或「文件类型（图片、文档、表格、安装包、压缩包）」分组，标出每个文件夹准备放哪些文件，以及是否有体积特别大或疑似重复的文件。注意：在得到我明确回复“同意执行”之前，严禁改动任何文件；我确认后，再按方案新建子文件夹做移动归档，遇重名文件必须自动加编号后缀保留，绝不覆盖或删除原件。",
+          tip: "星球防踩坑提醒：千万别在放着系统软件的盘符根目录跑整理，只对「桌面」或「下载」里的待整理副本文件夹使用，整理完记得再核对一遍常用文档。",
+          keywords: "桌面 整理 归类 下载 文件夹 盘点 重名 防误删"
+        },
+        {
+          id: "prompt-03",
+          category: "prompts",
+          tag: "#偷懒口令卡#",
+          title: "03｜杂乱会议稿秒变可勾选复盘网页",
+          summary: "把语音转文字或微信群七嘴八舌的沟通记录丢给 AI，直接提炼成带三句话摘要、可勾选待办和责任人节点的小网页，刷新不丢状态。",
+          audience: "适用：常开会需要同步纪要、跟踪待办的打工人",
+          steps: [
+            "把杂乱的语音转文字稿或群聊纪要复制或存成文本放进工作目录；",
+            "复制下方口令连同原始记录发给本地 AI；",
+            "打开生成的 HTML 网页，直接点击打勾跟进每项待办状态。"
+          ],
+          promptLabel: "完整可复制中文口令",
+          prompt: "下面是一段零散的会议速记与沟通记录，请你帮我提炼并生成一个单文件 HTML 复盘网页。页面分成三大块：1. 用三句话讲透的核心结论摘要；2. 带可点击勾选框的待办事项清单，勾选状态自动保存在本地浏览器中，刷新不丢失；3. 每条待办必须明确标注「负责人」「截止时间节点」和「完成标准」，信息缺失的标为待确认。整体排版要像清爽的手机备忘录，支持电脑和手机打开查看，生成后给我保存成一个网页文件。",
+          tip: "星球防踩坑提醒：如果原始记录里有敏感报价或客户姓名，记得先替换为代号再发给团队群；如果是发给自己复盘，直接本地双击保存最省心。",
+          keywords: "会议 纪要 复盘 待办 勾选 备忘录 总结"
+        },
+        {
+          id: "prompt-04",
+          category: "prompts",
+          tag: "#偷懒口令卡#",
+          title: "04｜旧简历与大纲秒变高级网页简历与翻页演示",
+          summary: "告别死板 Word 简历和繁琐 PPT 对齐线。一句话把旧简历改成带时间轴与一键导出 PDF 的杂志网页，或把汇报大纲做成键盘翻页演示页。",
+          audience: "适用：求职跳槽、接单自荐、季度汇报人群",
+          steps: [
+            "把旧简历文本或季度汇报大纲放到当前工作目录；",
+            "根据需要复制下方“用法一”或“用法二”口令发给 AI；",
+            "打开生成的网页，如需导出简历 PDF，点击右上角打印并勾选背景图形。"
+          ],
+          promptLabel: "完整可复制中文口令（按需二选一）",
+          prompt: "用法一（杂志感网页简历）：请读取我提供的旧简历，生成一个单文件 HTML 个人网页简历。采用极简杂志排版，留白充足，包含顶部简介、带时间轴的工作与项目经历、核心技能标签，并在右上角加一个「打印或导出 PDF」按钮（打印时自动隐藏按钮），确保分页自然、质感高级。\n\n用法二（翻页演示网页）：请把这份大纲拆解成单文件 HTML 极简演示网页，一页只讲一个重点，支持键盘左右方向键和鼠标点击翻页，右下角显示页码进度，字大清晰，适合投屏演示。",
+          tip: "星球防踩坑提醒：在浏览器点打印选「另存为 PDF」时记得勾选背景图形，导出效果最完整。",
+          keywords: "简历 面试 PDF 汇报 演示 PPT 翻页 杂志"
+        },
+        {
+          id: "prompt-05",
+          category: "prompts",
+          tag: "#偷懒口令卡#",
+          title: "05｜宝妈老师考证党一句话做互动小网页",
+          summary: "不用会写代码、不用开会员软件。把生字表、班级名单或错题本填进口令括号，立刻生成手机和电脑都能直接点开玩的互动小工具。",
+          audience: "适用：陪娃练字算术的家长、授课老师、备考族",
+          steps: [
+            "准备好生字/加减法题、全班名单或整理好的易错题文字；",
+            "复制下方通用模板，把【】里的括号内容替换成你的场景与素材；",
+            "双击生成的网页文件，在手机或电脑浏览器直接点开使用。"
+          ],
+          promptLabel: "完整可复制中文口令",
+          prompt: "请帮我制作一个单文件 HTML 互动小网页，不依赖外部网络，手机和电脑浏览器打开就能直接玩。我的具体场景是：【填入：宝宝认字闯关 / 课堂随机点名 / 考证错题自测】。素材内容如下：【粘贴生字、名单或题目】。要求界面色彩明快、按钮大且好点，包含得分统计和重置按钮，做完直接保存为一个网页文件给我。",
+          tip: "星球防踩坑提醒：做给老人或小孩用的小工具，在口令里多加一句「字体调大、提示语用温柔鼓励语气」，体验立刻翻倍。",
+          keywords: "宝妈 认字 点名 老师 考证 刷题 互动 游戏"
+        },
+
+        /* ===== 3 张 #省钱好物库#（源自 07-原创偷懒口令卡与省钱好物库/06~08.txt） ===== */
+        {
+          id: "saving-01",
+          category: "savings",
+          tag: "#省钱好物库#",
+          title: "06｜免版权高清图库与可商用开源字体库",
+          summary: "告别按张收费或动辄数百元一年的素材会员，用 Unsplash / Pexels 图库 + 思源黑体 / 思源宋体 + Figma 官方个人免费版，一年省下上千元。",
+          audience: "适用：自媒体作者、简历/汇报排版、轻设计需求",
+          steps: [
+            "配图去 Unsplash 或 Pexels 搜索高清原图，避免土味摆拍感；",
+            "字体从官方渠道获取思源黑体、思源宋体或 Google Fonts 开源字体，核对商用许可；",
+            "截图美化与封面拼接直接用 Figma 官方个人免费版，基础画板够日常使用。"
+          ],
+          tip: "防侵权要点：商用配图时注意避开画面中带有明显大牌商标或清晰人脸的场景；字体只从官方渠道下载，不从不明网盘随便下“打包合集”。",
+          keywords: "免费 图库 字体 商用 版权 Unsplash Pexels Figma 思源黑体 省钱"
+        },
+        {
+          id: "saving-02",
+          category: "savings",
+          tag: "#省钱好物库#",
+          title: "07｜不花 1 分钱服务器费把网页挂上网",
+          summary: "做好的个人网页简历、小游戏或作品集不用买云服务器、不用折腾备案，用 Cloudflare Pages / GitHub Pages / Vercel 免费静态托管拿专属网址。",
+          audience: "适用：想把单文件 HTML 变成可分享链接的人",
+          steps: [
+            "把做好的单文件网页改名为 index.html，单独放进一个干净文件夹；",
+            "去 Cloudflare Pages 官网免费注册账号，找到创建页面的「直接上传文件夹」入口；",
+            "把文件夹拖进去几秒生成公开网址；遇英文界面直接截图问 AI 带着点鼠标。"
+          ],
+          tip: "星球避坑提醒：公开网页拿到链接就能看，切记别把私人账单、家庭住址或手机号写进挂网页面里！",
+          keywords: "免费 托管 建站 服务器 挂网 Cloudflare Pages GitHub Vercel index.html"
+        },
+        {
+          id: "saving-03",
+          category: "savings",
+          tag: "#省钱好物库#",
+          title: "08｜告别付费 PDF 与乱码的 3 个本地免费锦囊",
+          summary: "用 Stirling-PDF 免费本地处理合并拆分与加水印，用 LibreOffice 零广告转换文档，配合带 BOM 的 UTF-8 编码彻底治好 CSV 乱码。",
+          audience: "适用：日常处理合同 PDF、跨系统发表格的办公族",
+          steps: [
+            "本地运行开源 Stirling-PDF 处理合同拆分、合并、压缩与水印，文档不传第三方；",
+            "电脑备一套免费无广告的 LibreOffice，应急转格式、批量导出高质量 PDF；",
+            "导出 CSV 发给 Windows Excel 同事前，用记事本选「带 BOM 的 UTF-8」另存防乱码。"
+          ],
+          tip: "跨系统打包提示：苹果电脑打包发给 Windows 同事时，尽量使用简短规范文件名，避免对方解压出现多余隐藏杂项。",
+          keywords: "PDF 乱码 CSV BOM Stirling-PDF LibreOffice 免费 办公 合同"
+        },
+
+        /* ===== 5 条 #接小单实战# 与 #小白避坑标准# ===== */
+        {
+          id: "freelance-01",
+          category: "freelance",
+          tag: "#接小单实战#",
+          title: "不用写代码接第一单的 5 种小活（50~500 元）",
+          summary: "挑出交付边界清晰、肉眼可验收且能直接用军火库落地的 5 类轻服务：表格防乱码清洗、网页简历定制、图文合规体检、互动小网页与漫剧分镜看板。",
+          audience: "适用：想先赚回工具成本、接第一批小单的新手",
+          steps: [
+            "1. 多份散乱账单/销售表合并清洗与防科学计数法（50~150 元/次，用脚本 02 + csv-clean）；",
+            "2. 个人杂志感网页简历 + PDF 导出精排（100~300 元/份，用口令卡 04）；",
+            "3. 自媒体/电商笔记违禁词体检与去 AI 味润色（80~200 元/批，用离线扫描器 + de-ai）；",
+            "4. 班级点名器/答题闯关/门店抽奖等互动单页（150~400 元/个，用口令卡 05）；",
+            "5. 短剧漫剧分镜表校对与本地可视化看板配置（200~500 元/集，用 drama-check + 看板 HTML）。"
+          ],
+          promptLabel: "可复制接单沟通确认模板",
+          prompt: "您好，您的需求我可以用本地离线方式帮您整理交付，原始文件全程不上传第三方。交付物包含：1）可直接打开查看/使用的成品文件；2）如涉及表格，确保长单号不变形、Windows Excel 打开不乱码。方便的话可以先发一小段脱敏样例，我先做一版试看效果给您确认，满意后再拍单开工。",
+          tip: "收款与交付建议：务必让对方先做敏感信息脱敏（隐去真实客户电话或身份证），交付先发带水印/局部截图预览，确认满意后再发完整成果。",
+          keywords: "接单 变现 小活 50 500 简历 表格 扫描 互动 分镜"
+        },
+        {
+          id: "freelance-02",
+          category: "freelance",
+          tag: "#接小单实战#",
+          title: "小红书 / 闲鱼 3 步发帖接单法",
+          summary: "不卖弄晦涩技术术语，只展示“整理前有多乱、交付后有多省心”的前后对比，精准吸引有现成痛点的普通买家。",
+          audience: "适用：在小红书、闲鱼等平台冷启动接单的个人",
+          steps: [
+            "第 1 步（只晒直观对比）：发 2 张图——左图放乱七八糟的原始草稿/乱码表，右图放清爽网页看板或精美简历截图；",
+            "第 2 步（标题锁死具体痛点）：写清谁在什么场景下省了什么麻烦，例如「帮做手工账的小店把微信导出表整理成月度图」；",
+            "第 3 步（低门槛钩子转化）：引导先发 10 行脱敏样例免费试看效果，确认风格与格式没问题再报价接单。"
+          ],
+          promptLabel: "可复制发帖标题与正文模板",
+          prompt: "【标题参考】别再手动改几十张表了！帮小店/打工人把散乱明细理成打开即看的图表页\n\n【正文结构】\n1. 痛点场景：月底对账一堆零散表，发过去对方打开还经常乱码，长单号全变成科学计数法。\n2. 我能帮你：帮你合并清洗成干净表格 + 可双击打开的本地汇总页，支持手机电脑查看。\n3. 试看方式：发我一段脱敏后的 10 行样例，先出 1 张试看效果图，合适再聊后续。",
+          tip: "平台合规提醒：遵循平台沟通规则，不在公开图文与评论区硬留站外联系方式，保护账号权重。",
+          keywords: "小红书 闲鱼 发帖 接单 引流 对比图 话术 模板"
+        },
+        {
+          id: "freelance-03",
+          category: "freelance",
+          tag: "#接小单实战#",
+          title: "小老板包月标准化服务（把小活做成复购）",
+          summary: "单次小活容易一锤子买卖。把电商、教培或个体老板每月都要重复做的几件固定杂活打包成月度标准化交付包，用军火库脚本压低耗时。",
+          audience: "适用：跑通单次小活后想建立稳定回头客的人",
+          steps: [
+            "选定目标客户：本地小店、网店工作室、个人自媒体、教培老师等没有专职文员的团队；",
+            "打包固定交付清单：每月固定日期收原始表/草稿/发票，按固定时间交回汇总表、合规体检单与复盘网页；",
+            "用规则模板固化：为每个老客户建独立工作文件夹，放入定制好的 CLAUDE.md 和脚本，下个月直接复用。"
+          ],
+          promptLabel: "可复制老客户包月服务清单模板",
+          prompt: "月度轻外包标准化服务包（每月固定交付）：\n1. 月度销售/支出表格合并清洗 + 防乱码汇总表（每月 5 号前交付）；\n2. 4~8 篇待发图文/详情页文案违禁词与极限词体检（24 小时内返修）；\n3. 电子发票 PDF 批量提取汇总台账（月底统一整理，附核对清单）。",
+          tip: "定价与边界提醒：包月前务必白纸黑字写清楚每月包含的次数、文件数量上限以及加急规则，防止无限返工。",
+          keywords: "包月 复购 小老板 标准化 服务 外包 发票 表格"
+        },
+        {
+          id: "standard-01",
+          category: "freelance",
+          tag: "#小白避坑标准#",
+          title: "选对 AI 场景的 5 条铁律",
+          summary: "别拿着锤子到处找钉子。先用这 5 条标准筛一遍手头的工作，能同时命中 3 条以上的场景，用 AI 偷懒最稳、最不容易翻车。",
+          audience: "适用：刚上手不知道先拿哪项工作练手的新人",
+          steps: [
+            "铁律 1｜高频重复且规则明确：每周或每月都要做的周报提炼、表头清洗、格式转换优先做；",
+            "铁律 2｜输入材料是结构化或纯文本：CSV、TXT、Markdown 比扫描模糊图片稳定十倍；",
+            "铁律 3｜输出结果能一眼验收对错：网页排版、图表汇总、违禁词高亮，好不好看一眼就懂；",
+            "铁律 4｜涉及隐私先脱敏或纯离线：账单、合同、名单优先用本地单文件 HTML 或只读规则处理；",
+            "铁律 5｜先做单步闭环再串联：别一上来就幻想全自动打通七八个软件，先省下眼前这 30 分钟。"
+          ],
+          tip: "实战判断口诀：越是“平时烦得要死、但规则三句话能讲清”的杂活，越适合第一时间交给军火库。",
+          keywords: "小白 避坑 选场景 铁律 判断 标准 新手"
+        },
+        {
+          id: "standard-02",
+          category: "freelance",
+          tag: "#小白避坑标准#",
+          title: "新手最易白花钱的 6 个雷区",
+          summary: "省钱本身就是赚钱。盘点普通人入坑 AI 工具后最容易交“智商税”的 6 个花钱陷阱，每一条都能帮你直接捂住钱包。",
+          audience: "适用：准备花钱买会员、买课或买软件的普通人",
+          steps: [
+            "雷区 1｜还没把免费基础功能跑通，就先买几千元“全套暴富训练营”；",
+            "雷区 2｜只为合并几页 PDF 或抠几张白底图，同时开三四个长期续费会员；",
+            "雷区 3｜在不明网站买图库和商业字库套餐，其实 Unsplash、思源字体官方免费可商用；",
+            "雷区 4｜只放一个个人简历页或小工具，就急着租昂贵云服务器；",
+            "雷区 5｜盲目囤积上千条“万能提示词合集”，却一条真实需求都没跑通；",
+            "雷区 6｜不留副本直接对原文件批量改名删改，出事后再花钱做数据恢复。"
+          ],
+          tip: "自检方法：每次准备付款前，先来本页「省钱好物库」和「军火库5大盒子」搜一遍有没有现成的本地免费替代方案。",
+          keywords: "小白 避坑 雷区 白花钱 省钱 会员 数据安全"
+        },
+
+        /* ===== 军火库 5 大盒子（映射真实目录与文件） ===== */
+        {
+          id: "armory-00",
+          category: "armory",
+          tag: "#军火库下载#",
+          title: "盒子 00｜00-先看我-3分钟新手村沙盒",
+          summary: "新手第一站必试。自带只读防删改安全规则，以及家庭 3 月账单、杂乱会议草稿、小红书待发初稿 3 份安全练手素材，零配置零风险。",
+          audience: "适用：刚解压军火库、不敢碰真实工作文件的新手",
+          steps: [
+            "把整个「00-先看我-3分钟新手村沙盒」文件夹直接拖进 Claude 或 Codex 聊天框；",
+            "复制文件夹内「请先读我-3步上手不翻车.txt」里的中文口令发给 AI；",
+            "等几分钟生成新网页文件后，直接鼠标双击在浏览器中看成果。"
+          ],
+          promptLabel: "沙盒内置 3 步开跑中文口令",
+          prompt: "请先看懂这个文件夹里的规则，再读取 样例素材/家庭3月账单样例.csv，帮我整理一份带分类汇总和消费提醒的单文件网页账单看板，另存为新文件。",
+          tip: "目录位置：00-先看我-3分钟新手村沙盒/（含 AGENTS.md、CLAUDE.md 与 3 份安全样例素材）。",
+          keywords: "新手村 沙盒 3分钟 账单 会议 小红书 入门 00"
+        },
+        {
+          id: "armory-04",
+          category: "armory",
+          tag: "#军火库下载#",
+          title: "盒子 04｜3 个离线双击即用 HTML 效率神器",
+          summary: "零门槛、断网也能用的 3 个单文件网页工具：漫剧与短剧本地分镜看板、自媒体与电商违禁词扫描器、小白专属规则配置生成器。",
+          audience: "适用：不想安装任何环境、想 10 秒直接用的人",
+          steps: [
+            "01-漫剧与短剧本地分镜创作看板.html：支持分镜预览、Prompt 一键复制与进度导出；",
+            "02-自媒体与电商违禁词极限词扫描器.html：三套词库秒标红黄风险词并一键替换；",
+            "03-小白专属CLAUDE与AGENTS配置生成器.html：点选行业与安全护栏生成规则文件。"
+          ],
+          tip: "目录位置：04-军火库-3个离线双击即用HTML效率神器/，直接鼠标双击任意 .html 文件即可在浏览器运行。",
+          keywords: "HTML 离线 双击 漫剧 分镜 违禁词 极限词 扫描器 配置 生成器 04"
+        },
+        {
+          id: "armory-01",
+          category: "armory",
+          tag: "#军火库下载#",
+          title: "盒子 01｜10 套全行业规则模板（改名即用）",
+          summary: "覆盖通用防翻车、自媒体、办公自动化、漫剧短剧、电商视觉、口播粗剪、科研论文、求职面试、合同对账、个人知识库 10 大行业。",
+          audience: "适用：想让 AI 懂行话且严守“不覆盖原件”红线的用户",
+          steps: [
+            "从 10 套模板中挑选最贴近你当前工作的那一份 .md 文件；",
+            "复制进你的工作文件夹，按顶部说明改名为 CLAUDE.md 或 AGENTS.md；",
+            "新开或重启会话窗口后，AI 会自动读取并遵守其中的目录与防错规则。"
+          ],
+          tip: "目录位置：01-军火库-10套全行业规则模板（改名CLAUDE或AGENTS即用）/，新手建议先用 01 号通用防翻车模板。",
+          keywords: "规则 模板 CLAUDE.md AGENTS.md 自媒体 办公 漫剧 电商 口播 科研 简历 合同 Obsidian"
+        },
+        {
+          id: "armory-02",
+          category: "armory",
+          tag: "#军火库下载#",
+          title: "盒子 02｜6 套成品 Skill 技能包",
+          summary: "内含 xhs-note（小红书图文）、de-ai（去 AI 味洗稿）、weekly-report（周报提炼）、csv-clean（表格清洗防乱码）、drama-check（分镜核对）、contract-scan（合同初筛）。",
+          audience: "适用：想把高频重复动作变成一个快捷指令的用户",
+          steps: [
+            "打开盒子里的 README-Skills一键安装说明.md 查看目录路径；",
+            "把 6 个技能文件夹放进对应的 skills 目录（或直接把整个盒子拖进 AI 对话框让它代劳）；",
+            "需要时直接用对应的斜杠命令触发，省去每次重新交代要求。"
+          ],
+          tip: "目录位置：02-军火库-6套成品Skill技能包（拖进skills目录即用）/。",
+          keywords: "Skill 技能包 xhs-note de-ai weekly-report csv-clean drama-check contract-scan 去AI味 周报"
+        },
+        {
+          id: "armory-03",
+          category: "armory",
+          tag: "#军火库下载#",
+          title: "盒子 03｜5 个独立 Python 实用脚本",
+          summary: "专治批处理硬骨头：商品图白底裁切水印、多表格合并防乱码、杂乱文件安全重命名与回滚、口播视频自动去气口粗剪、PDF 合同发票提取汇总。",
+          audience: "适用：有批量图片、表格、音视频或发票整理需求的用户",
+          steps: [
+            "不用自己懂代码或手敲复杂参数，先阅读同目录 README-Python脚本零基础运行指南.md；",
+            "把待处理素材放进独立的只读/副本文件夹，再把脚本文件夹拖进 AI 对话窗；",
+            "用中文告诉 AI 你要跑哪个脚本，让它先拿 3 个样本试跑确认无误再全量执行。"
+          ],
+          tip: "安全设计：5 个脚本均默认不破坏原文件，其中 03 号批量重命名脚本内置一键回滚机制，02 号脚本专门保护长订单号不变科学计数法。",
+          keywords: "Python 脚本 白底 裁切 水印 合并 乱码 重命名 回滚 口播 去气口 PDF 发票 合同"
+        },
+
+        /* ===== 4 大系统专栏（对应星球 4 大专栏） ===== */
+        {
+          id: "column-01",
+          category: "columns",
+          tag: "#系统专栏#",
+          title: "专栏一｜新手入门与避坑排错",
+          summary: "解决装完工具不敢动、遇到英文报错就发懵的第一道门槛，收录核心命令对照、双工具分工、13 位海外一手博主信息地图与 12 大报错排错表。",
+          audience: "适用：刚完成软件安装、需要建立完整认知的新人",
+          steps: [
+            "先读《核心原理-命令大全与双工具混用指南》，分清日常怎么下指令最省上下文；",
+            "再收藏《X 优质博主深度地图与 12 大真实报错排错圣经》，报错时按对照表一查就通；",
+            "配合盒子 01 的通用防翻车模板和盒子 04 的配置生成器一起使用。"
+          ],
+          tip: "提问提效技巧：遇到卡壳去动态区提问时，记得带上“工具与系统 + 完整报错截图 + 用哪份文件做什么事”三要素。",
+          keywords: "专栏 新手 入门 排错 报错 命令 博主 信息差"
+        },
+        {
+          id: "column-02",
+          category: "columns",
+          tag: "#系统专栏#",
+          title: "专栏二｜行业实战 SOP 流水线",
+          summary: "拆解 5 大高频刚需行业的端到端工作流：自媒体内容工厂、日常办公自动化、AI 漫剧短剧防穿帮、电商商品视觉批处理、口播短视频自动粗剪。",
+          audience: "适用：有明确行业场景、想要成套标准目录与指令的人",
+          steps: [
+            "按你的行业挑出对应的 1 篇实战 SOP 手册精读（不必全读）；",
+            "照着手册里的文件夹隔离结构建好只读原件目录与输出目录；",
+            "搭配盒子 01~04 里对应编号的模板、Skill、Python 脚本和 HTML 工具跑通整条流水线。"
+          ],
+          tip: "防翻车要点：电商切图、口播去气口与漫剧分镜等批处理任务，务必坚持“先用 3 份样本试跑验收，再跑全量”。",
+          keywords: "专栏 SOP 流水线 自媒体 办公 漫剧 电商 口播"
+        },
+        {
+          id: "column-03",
+          category: "columns",
+          tag: "#系统专栏#",
+          title: "专栏三｜生态工具与开箱军火库",
+          summary: "讲透桌面顺手搭档、外部工具连接（MCP）、热门开源技能包的挑选与安装法，以及全套 10 套规则模板与 6 套技能包的组合搭配。",
+          audience: "适用：想给 AI 接上更多趁手插件和工具的进阶玩家",
+          steps: [
+            "精读《生态工具-Skills-MCP硬核安装与配置手册》理清插件与技能包的区别；",
+            "按日常所需选装 1~2 个高频技能或开源工具，避免贪多装一堆造成冲突；",
+            "配合每周五的 #每周开源淘金# 与 #X前沿速递# 持续补充趁手好工具。"
+          ],
+          tip: "克制原则：能用一个离线 HTML 或简单指令解决的活，不需要硬套复杂连接器。",
+          keywords: "专栏 生态 工具 MCP Skills 插件 开源"
+        },
+        {
+          id: "column-04",
+          category: "columns",
+          tag: "#系统专栏#",
+          title: "专栏四｜进阶开发与多 Agent 工程",
+          summary: "带普通人迈出更远一步：零代码做出个人独立小工具并免费挂上网、手把手封装自己的专属斜杠命令，以及多窗口并行干活互不干扰的工程法。",
+          audience: "适用：想打造个人专属工作流、做小产品或接更高阶定制的人",
+          steps: [
+            "先看《零代码独立建站与个人小工具上线全流程》，把做出的 HTML 挂上公网分享；",
+            "再学《手把手教你写自己的第一个专属 Skill 与斜杠命令》，把每周重复 5 次的动作封装起来；",
+            "任务变大时参考《多 Agent 并行协作与长任务不跑偏工程指南》保持上下文清爽。"
+          ],
+          tip: "核心习惯：长任务每完成一个阶段里程碑就把成果落盘并清理重置上下文，避免 AI 记混旧对话导致跑偏。",
+          keywords: "专栏 进阶 建站 Skill 斜杠命令 多Agent 并行 上线"
+        }
+      ];
+
+      var state = {
+        category: "all",
+        query: ""
+      };
+
+      var copyResetTimer = null;
+
+      var categoryTabsEl = document.getElementById("category-tabs");
+      var searchInputEl = document.getElementById("search-input");
+      var searchClearBtnEl = document.getElementById("search-clear-btn");
+      var resultStatusEl = document.getElementById("result-status");
+      var catalogGridEl = document.getElementById("catalog-grid");
+      var emptyStateEl = document.getElementById("empty-state");
+      var emptyResetBtnEl = document.getElementById("empty-reset-btn");
+
+      var dialogEl = document.getElementById("detail-dialog");
+      var dialogCloseBtnEl = document.getElementById("dialog-close-btn");
+      var dialogTagEl = document.getElementById("dialog-tag");
+      var dialogAudienceEl = document.getElementById("dialog-audience");
+      var dialogTitleEl = document.getElementById("dialog-title");
+      var dialogSummaryEl = document.getElementById("dialog-summary");
+      var dialogStepsEl = document.getElementById("dialog-steps");
+      var dialogPromptSectionEl = document.getElementById("dialog-prompt-section");
+      var dialogPromptHeadingEl = document.getElementById("dialog-prompt-heading");
+      var dialogPromptTextEl = document.getElementById("dialog-prompt-text");
+      var copyPromptBtnEl = document.getElementById("copy-prompt-btn");
+      var dialogTipEl = document.getElementById("dialog-tip");
+
+      function getCategoryCount(catId) {
+        if (catId === "all") return ITEMS.length;
+        return ITEMS.filter(function (item) {
+          return item.category === catId;
+        }).length;
+      }
+
+      function renderTabs() {
+        categoryTabsEl.innerHTML = "";
+        CATEGORIES.forEach(function (cat) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "filter-btn";
+          btn.setAttribute("aria-pressed", state.category === cat.id ? "true" : "false");
+          btn.dataset.category = cat.id;
+
+          var labelSpan = document.createElement("span");
+          labelSpan.textContent = cat.label;
+
+          var countSpan = document.createElement("span");
+          countSpan.className = "filter-count";
+          countSpan.textContent = String(getCategoryCount(cat.id));
+
+          btn.appendChild(labelSpan);
+          btn.appendChild(countSpan);
+          btn.addEventListener("click", function () {
+            state.category = cat.id;
+            renderTabs();
+            renderCatalog();
+          });
+
+          categoryTabsEl.appendChild(btn);
+        });
+      }
+
+      function matchesQuery(item, q) {
+        if (!q) return true;
+        var haystack = [
+          item.title,
+          item.tag,
+          item.summary,
+          item.audience,
+          item.steps.join(" "),
+          item.prompt || "",
+          item.tip || "",
+          item.keywords || ""
+        ].join(" ").toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      }
+
+      function getFilteredItems() {
+        var q = state.query.trim().toLowerCase();
+        return ITEMS.filter(function (item) {
+          var catOk = state.category === "all" || item.category === state.category;
+          return catOk && matchesQuery(item, q);
+        });
+      }
+
+      function createCopyBadgeSvg() {
+        var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("width", "13");
+        svg.setAttribute("height", "13");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.75");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+
+        var rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("x", "9");
+        rect.setAttribute("y", "9");
+        rect.setAttribute("width", "13");
+        rect.setAttribute("height", "13");
+        rect.setAttribute("rx", "2");
+        svg.appendChild(rect);
+
+        var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1");
+        svg.appendChild(path);
+        return svg;
+      }
+
+      function renderCatalog() {
+        var filtered = getFilteredItems();
+        catalogGridEl.innerHTML = "";
+
+        searchClearBtnEl.hidden = state.query.length === 0;
+        resultStatusEl.textContent = "共 " + ITEMS.length + " 条，当前显示 " + filtered.length + " 条";
+
+        if (filtered.length === 0) {
+          emptyStateEl.hidden = false;
+          return;
+        }
+        emptyStateEl.hidden = true;
+
+        filtered.forEach(function (item) {
+          var card = document.createElement("article");
+          card.className = "item-card";
+          card.dataset.id = item.id;
+
+          var top = document.createElement("div");
+
+          var meta = document.createElement("div");
+          meta.className = "item-meta";
+
+          var tag = document.createElement("span");
+          tag.className = "item-tag";
+          tag.textContent = item.tag;
+          meta.appendChild(tag);
+
+          if (item.prompt) {
+            var badge = document.createElement("span");
+            badge.className = "item-badge-prompt";
+            badge.appendChild(createCopyBadgeSvg());
+            var badgeText = document.createElement("span");
+            badgeText.textContent = "含可复制口令";
+            badge.appendChild(badgeText);
+            meta.appendChild(badge);
+          }
+
+          var title = document.createElement("h3");
+          title.className = "item-title";
+          title.textContent = item.title;
+
+          var summary = document.createElement("p");
+          summary.className = "item-summary";
+          summary.textContent = item.summary;
+
+          top.appendChild(meta);
+          top.appendChild(title);
+          top.appendChild(summary);
+
+          var footer = document.createElement("div");
+          footer.className = "item-footer";
+
+          var audience = document.createElement("span");
+          audience.className = "item-audience";
+          audience.textContent = item.audience;
+
+          var detailBtn = document.createElement("button");
+          detailBtn.type = "button";
+          detailBtn.className = "item-detail-btn";
+          detailBtn.textContent = "查看详情";
+          detailBtn.addEventListener("click", function (event) {
+            event.stopPropagation();
+            openDialog(item);
+          });
+
+          footer.appendChild(audience);
+          footer.appendChild(detailBtn);
+
+          card.appendChild(top);
+          card.appendChild(footer);
+
+          card.addEventListener("click", function () {
+            openDialog(item);
+          });
+
+          catalogGridEl.appendChild(card);
+        });
+      }
+
+      function resetCopyButton() {
+        if (copyResetTimer) {
+          clearTimeout(copyResetTimer);
+          copyResetTimer = null;
+        }
+        copyPromptBtnEl.textContent = "复制口令";
+        copyPromptBtnEl.classList.remove("is-copied");
+      }
+
+      function openDialog(item) {
+        resetCopyButton();
+        dialogTagEl.textContent = item.tag;
+        dialogAudienceEl.textContent = item.audience;
+        dialogTitleEl.textContent = item.title;
+        dialogSummaryEl.textContent = item.summary;
+
+        dialogStepsEl.innerHTML = "";
+        item.steps.forEach(function (step) {
+          var li = document.createElement("li");
+          li.textContent = step;
+          dialogStepsEl.appendChild(li);
+        });
+
+        if (item.prompt) {
+          dialogPromptSectionEl.hidden = false;
+          dialogPromptHeadingEl.textContent = item.promptLabel || "完整可复制中文口令";
+          dialogPromptTextEl.textContent = item.prompt;
+        } else {
+          dialogPromptSectionEl.hidden = true;
+          dialogPromptTextEl.textContent = "";
+        }
+
+        if (item.tip) {
+          dialogTipEl.hidden = false;
+          dialogTipEl.textContent = item.tip;
+        } else {
+          dialogTipEl.hidden = true;
+          dialogTipEl.textContent = "";
+        }
+
+        if (typeof dialogEl.showModal === "function") {
+          dialogEl.showModal();
+        } else {
+          dialogEl.setAttribute("open", "");
+        }
+      }
+
+      function closeDialog() {
+        resetCopyButton();
+        if (typeof dialogEl.close === "function") {
+          dialogEl.close();
+        } else {
+          dialogEl.removeAttribute("open");
+        }
+      }
+
+      function fallbackCopyText(text) {
+        var textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.top = "0";
+        textarea.style.left = "-9999px";
+        textarea.style.opacity = "0";
+        var container = dialogEl && dialogEl.open ? dialogEl : document.body;
+        container.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, text.length);
+        var ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        }
+        container.removeChild(textarea);
+        copyPromptBtnEl.focus();
+        return ok;
+      }
+
+      function markCopied() {
+        if (copyResetTimer) {
+          clearTimeout(copyResetTimer);
+        }
+        copyPromptBtnEl.textContent = "已复制";
+        copyPromptBtnEl.classList.add("is-copied");
+        copyResetTimer = setTimeout(function () {
+          copyPromptBtnEl.textContent = "复制口令";
+          copyPromptBtnEl.classList.remove("is-copied");
+          copyResetTimer = null;
+        }, 2000);
+      }
+
+      function selectPromptFallback() {
+        if (window.getSelection && document.createRange) {
+          var range = document.createRange();
+          range.selectNodeContents(dialogPromptTextEl);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+      }
+
+      function handleCopyPrompt() {
+        var text = dialogPromptTextEl.textContent;
+        if (!text) return;
+
+        if (window.isSecureContext && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(
+            function () {
+              markCopied();
+            },
+            function () {
+              if (fallbackCopyText(text)) {
+                markCopied();
+              } else {
+                selectPromptFallback();
+              }
+            }
+          );
+          return;
+        }
+
+        if (fallbackCopyText(text)) {
+          markCopied();
+        } else {
+          selectPromptFallback();
+        }
+      }
+
+      searchInputEl.addEventListener("input", function () {
+        state.query = searchInputEl.value;
+        renderCatalog();
+      });
+
+      function clearSearchAndReset(resetCategory) {
+        state.query = "";
+        searchInputEl.value = "";
+        if (resetCategory) {
+          state.category = "all";
+          renderTabs();
+        }
+        renderCatalog();
+        searchInputEl.focus();
+      }
+
+      searchClearBtnEl.addEventListener("click", function () {
+        clearSearchAndReset(false);
+      });
+
+      emptyResetBtnEl.addEventListener("click", function () {
+        clearSearchAndReset(true);
+      });
+
+      dialogCloseBtnEl.addEventListener("click", closeDialog);
+      copyPromptBtnEl.addEventListener("click", handleCopyPrompt);
+
+      dialogEl.addEventListener("close", function () {
+        dialogEl.returnValue = "";
+        resetCopyButton();
+      });
+
+      /* 兼容不支持 closedby="any" 的浏览器（如 Safari）：按下与松开均在弹窗外部才关闭，避免选中复制文本拖出边界误关 */
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        var pressedOutside = false;
+        var isOutside = function (event) {
+          var rect = dialogEl.getBoundingClientRect();
+          return (
+            event.clientX < rect.left ||
+            event.clientX > rect.right ||
+            event.clientY < rect.top ||
+            event.clientY > rect.bottom
+          );
+        };
+        dialogEl.addEventListener("pointerdown", function (event) {
+          pressedOutside = isOutside(event);
+        });
+        dialogEl.addEventListener("pointerup", function (event) {
+          if (pressedOutside && isOutside(event)) {
+            closeDialog();
+          }
+          pressedOutside = false;
+        });
+      }
+
+      renderTabs();
+      renderCatalog();
+    })();
+  </script>
+</body>
+</html>
