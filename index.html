@@ -1025,7 +1025,7 @@
       ];
 
       var ITEMS = [
-        /* ===== 5 篇 #深度实战教程#（对应星球 12-深度实战长文教程 + 高清架构图） ===== */
+        /* ===== 9 篇 #深度实战教程#（对应星球 12/13 深度实战长文教程 + 实拍截图与官方直链） ===== */
         {
           id: "tutorial-01",
           category: "tutorials",
@@ -1110,6 +1110,74 @@
           prompt: "我已经从「不干正事儿」星球复制了《给本地 AI 装上手和眼：零基础看懂并安全接入 MCP 外部工具指南》全文与第五节安全搭建蓝图（附后）。请帮我在当前测试目录生成带有安全占位符的 .gitignore、.env.example、标准配置示例与 MCP-SAFETY-CHECKLIST.md，并逐项核验没有任何真实密钥或高危权限默认放行。",
           tip: "安全底线：永远用环境变量或官方登录态授权，绝不把 API Key / Token 明文贴进配置文件或群聊。",
           keywords: "MCP 扩展坞 外部工具 插件 安全 密钥 教程 生态工具"
+        },
+        {
+          id: "tutorial-06",
+          category: "tutorials",
+          tag: "#深度实战教程#",
+          title: "06｜告别廉价 AI 模板味：把 Motionsites 开源设计 Skill 装进本地 AI 做出电影感官网",
+          summary: "直连 GitHub 2.6k+ Star 开源项目 Motionsites-AI/claude-skill（MIT 协议，16 套大厂级排版骨架 + 76 段免费 Hero 背景视频），带仓库主页实拍截图与一键搭建蓝图。",
+          audience: "所属专栏：进阶开发与多 Agent 工程｜实拍截图 + 官方直链",
+          steps: [
+            "去「进阶开发与多 Agent 工程」专栏阅读长文与仓库主页/README 实拍截图，看清 16 套大厂结构与 76 段官方视频库地址；",
+            "按文中给出的 npx / 手动目录 / 单文件加载 3 种官方装法，把 Motionsites-AI/claude-skill 装进本地 Skill 目录；",
+            "复制下方 AI 搭建蓝图与文末提示词，禁用廉价紫色渐变和假指标卡片，直接做出电影感官网落地页。"
+          ],
+          promptLabel: "搭配星球全文使用的 AI 一键搭建启动词",
+          prompt: "我已经阅读「不干正事儿」星球长文《告别廉价 AI 模板味：把 Motionsites 开源设计 Skill 装进本地 AI 做出电影感官网》，目标开源仓库为 https://github.com/Motionsites-AI/claude-skill （免费 Hero 背景视频库 https://motionsites.ai/backgrounds ）。请先检查我本地是否已装好该 Skill；若未安装请带我完成配置，再按我接下来发你的产品定位与核心卖点，先定设计 Token 和版面结构、再写出告别廉价模板味的官网落地页，并在真实浏览器截图验收桌面端与移动端。",
+          tip: "合规提醒：Motionsites 代码为 MIT 开源，引用背景视频素材库前请核对对应站点的商用许可条款。",
+          keywords: "Motionsites claude-skill 设计 官网 落地页 GitHub 进阶开发"
+        },
+        {
+          id: "tutorial-07",
+          category: "tutorials",
+          tag: "#深度实战教程#",
+          title: "07｜打通扫描 PDF 与拍照发票死穴：4.9 万 Star 开源神器 Umi-OCR + 本地 AI 流水线",
+          summary: "用 4.9 万+ Star 全免费离线软件 Umi-OCR（v2.1.5，支持批量 OCR、去水印二维码与本地 HTTP API）零成本把扫描件/发票变文本，再接本地 AI 自动整理报销台账。",
+          audience: "所属专栏：生态工具与开箱军火库｜实拍截图 + 官方直链",
+          steps: [
+            "按星球长文里的 GitHub 官方直链下载 Umi-OCR（v2.1.5 免联网离线压缩包，带桌面与 Releases 实拍对照图）；",
+            "开启截图快捷键、批量 PDF 识别或本地 HTTP 接口（127.0.0.1:1224），全程数据不出本机电脑；",
+            "复制下方 AI 搭建蓝图，把识别出的杂乱发票文本一键洗成带校验和的 Excel / CSV 报销汇总表。"
+          ],
+          promptLabel: "搭配星球全文使用的 AI 一键搭建启动词",
+          prompt: "我已经按「不干正事儿」星球长文《打通扫描 PDF 与拍照发票死穴：4.9 万 Star 开源神器 Umi-OCR + 本地 AI 流水线》装好了离线版 Umi-OCR（https://github.com/hiroi-sora/Umi-OCR ）。请帮我写一个零外部付费 API 依赖的本地 Python 脚本：读取指定目录中 Umi-OCR 导出的 txt/json 结果，提取日期、开票方、金额、税额与项目摘要，自动校验合计并输出到 reimbursement_summary.csv（拿不准的字段标注待人工核对，严禁猜数）。",
+          tip: "安全隐私优势：Umi-OCR 100% 本地离线运行，合同扫描件和财务发票不用上传到任何第三方在线网站。",
+          keywords: "Umi-OCR 扫描PDF 发票 实况文本 报销 开源 离线 生态工具"
+        },
+        {
+          id: "tutorial-08",
+          category: "tutorials",
+          tag: "#深度实战教程#",
+          title: "08｜Google Flow + Veo 官方短片与漫剧全流程实战：建角色卡防脸崩到导出",
+          summary: "对照 Google Flow 官方帮助文档与 flow.google.com，拆解 Ingredients 角色/场景资产库、Scenebuilder 镜头衔接与本地分镜看板联动作业 SOP。",
+          audience: "所属专栏：行业实战 SOP 流水线｜实拍截图 + 官方直链",
+          steps: [
+            "打开星球长文中的 Google Flow 官方帮助直链与本地分镜看板实拍图，先固定角色三视图与场景 Ingredients 资产卡；",
+            "按照“固定资产 → 景别景深 → 动作微调 → 运镜光影”4 层 Prompt 结构在 Scenebuilder 串联前后镜头；",
+            "复制下方 AI 搭建蓝图，先生成可落表的 6 场连贯漫剧分镜脚本文档，再进 Flow 批量出片。"
+          ],
+          promptLabel: "搭配星球全文使用的 AI 一键搭建启动词",
+          prompt: "我已经读完「不干正事儿」星球长文《Google Flow + Veo 官方短片与漫剧全流程实战：建角色卡防脸崩到导出》（官方工具 https://flow.google.com/ ）。请基于我接下来发的剧情梗概，先锁定 2~3 个可复用的角色与场景资产卡锚点（外貌特征、服装配色、禁止漂移项），再拆成 6 场连贯漫剧分镜表（含中英文 Prompt、景别运镜、前后衔接点与对白字幕），方便我直接导入本地分镜看板并在 Scenebuilder 逐镜生成。",
+          tip: "核心心法：先建固定角色/场景资产卡再写动作戏，拆成 4~8 秒短镜头用 Scenebuilder 串接，比一条长提示词稳得多。",
+          keywords: "Google Flow Veo 漫剧 分镜 角色卡 Scenebuilder 视频创作 行业实战"
+        },
+        {
+          id: "tutorial-09",
+          category: "tutorials",
+          tag: "#深度实战教程#",
+          title: "09｜顶级实战派的真相：为什么写 100 条提示词不如配好设计文档与可验收环境",
+          summary: "用「不干正事儿」桌面端与手机端真实上线验收截图解剖顶级 AI 实战工作法：先定唯一真源 spec.md、先过静态校验、最后必须真机实看通过才交卷。",
+          audience: "所属专栏：新手入门与避坑排错｜实拍截图 + 方法论",
+          steps: [
+            "阅读星球长文内「不干正事儿」双端真实上线截图与反复试错根因对比；",
+            "动手写代码前先花 5 分钟在目录建好 spec.md，写死唯一数据真源、禁用词与验收标准；",
+            "复制下方 AI 搭建蓝图，让 AI 在任何新需求开工前先立 spec.md 与真机验收清单，拒绝嘴上说修好了。"
+          ],
+          promptLabel: "搭配星球全文使用的 AI 一键搭建启动词",
+          prompt: "我已经阅读「不干正事儿」星球长文《顶级实战派的真相：为什么写 100 条提示词不如配好设计文档与可验收环境》。接下来我们要做的新项目或改造先别直接改代码：请你先在当前工作目录帮我创建一份清晰的 spec.md，写明目标用户、核心功能（必须做/明确不做）、唯一真源路径、静态检查命令以及至少 3 条可客观核验的真机验收标准（含桌面端与 375px 手机端检查）；等我确认后再按 spec.md 分步推进，每步做完给出真实验证证据。",
+          tip: "工程分水岭：别把聪明助理当成无记忆打字机——用 spec.md 管长期边界，用真实浏览器与真机验证管交付质量。",
+          keywords: "spec.md 设计文档 真机验收 双端 避坑 提示词 方法论 新手入门"
         },
 
         /* ===== 5 条 #省钱好物库#（含本地离线工具、开源替代与免费托管方案） ===== */
