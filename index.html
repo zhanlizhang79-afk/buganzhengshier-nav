@@ -1025,7 +1025,7 @@
       ];
 
       var ITEMS = [
-        /* ===== 9 篇 #深度实战教程#（对应星球 12/13 深度实战长文教程 + 实拍截图与官方直链） ===== */
+        /* ===== 13 篇 #深度实战教程#（对应星球 12/13/14 深度实战长文教程 + 实拍截图与官方直链） ===== */
         {
           id: "tutorial-01",
           category: "tutorials",
@@ -1178,6 +1178,74 @@
           prompt: "我已经阅读「不干正事儿」星球长文《顶级实战派的真相：为什么写 100 条提示词不如配好设计文档与可验收环境》。接下来我们要做的新项目或改造先别直接改代码：请你先在当前工作目录帮我创建一份清晰的 spec.md，写明目标用户、核心功能（必须做/明确不做）、唯一真源路径、静态检查命令以及至少 3 条可客观核验的真机验收标准（含桌面端与 375px 手机端检查）；等我确认后再按 spec.md 分步推进，每步做完给出真实验证证据。",
           tip: "工程分水岭：别把聪明助理当成无记忆打字机——用 spec.md 管长期边界，用真实浏览器与真机验证管交付质量。",
           keywords: "spec.md 设计文档 真机验收 双端 避坑 提示词 方法论 新手入门"
+        },
+        {
+          id: "tutorial-10",
+          category: "tutorials",
+          tag: "#深度实战教程#",
+          title: "10｜微软 19.8 万 Star 开源神器 MarkItDown：把 Word/PPT/Excel/PDF 一键喂给 AI",
+          summary: "用微软 MIT 开源神器 MarkItDown 在本地虚拟环境把杂乱 Word、PPT、Excel、PDF、HTML 与 ZIP 批量洗成结构化 Markdown，大幅省 Token 并提升本地 AI 读表准确率。",
+          audience: "所属专栏：生态工具与开箱军火库｜实拍截图 + 官方直链",
+          steps: [
+            "前往「生态工具与开箱军火库」查看 microsoft/markitdown 仓库与 README 实拍截图及官方直链；",
+            "按教程建立 Python 3.10~3.14 独立虚拟环境并执行 pip install 'markitdown[all]' 或按需安装；",
+            "复制下方 AI 搭建蓝图，一键生成 raw_docs/ → clean_md/ 批量转换脚本（扫描件提醒先过本地 OCR）。"
+          ],
+          promptLabel: "搭配星球全文使用的 AI 一键搭建启动词",
+          prompt: "我已经阅读「不干正事儿」星球长文《微软 19.8 万 Star 开源神器 MarkItDown：把 Word/PPT/Excel/PDF 一键喂给 AI》（官方仓库 https://github.com/microsoft/markitdown ）。请先在我的当前工作目录下建立独立 Python 虚拟环境，按文档安装 markitdown[all]，创建一个支持 raw_docs/ 到 clean_md/ 的批量转换脚本（遇到纯扫描图片 PDF 自动记录到待 OCR 清单，严禁瞎猜），并写清 AGENTS.md / CLAUDE.md 处理规则后跑通测试。",
+          tip: "边界提醒：MarkItDown 主打电子版文档结构化解析，纯图片扫描件请先用 07 篇介绍的离线 Umi-OCR 提取文字后再转换。",
+          keywords: "MarkItDown 微软 Word PPT Excel PDF Markdown 文档清洗 本地AI 生态工具"
+        },
+        {
+          id: "tutorial-11",
+          category: "tutorials",
+          tag: "#深度实战教程#",
+          title: "11｜Google NotebookLM 官方免费知识库加本地 AI：3 小时吃透任何陌生行业的零幻觉 SOP",
+          summary: "先用 Google NotebookLM（Gemini Notebook）喂进官方报告与长文档做带行内溯源引用的防幻觉精读，再导出事实摘要交给本地 AI 落地成方案或网页工具。",
+          audience: "所属专栏：行业实战 SOP 流水线｜实拍截图 + 官方直链",
+          steps: [
+            "打开星球长文内的 NotebookLM 官方入口与 Google 帮助中心直链，导入同主题多份 PDF、网页与音频资料；",
+            "利用行内溯源引用核验每一条关键数据与原话，生成学习指南、简报或思维导图；",
+            "复制下方 AI 搭建蓝图，把 NotebookLM 提炼出的可靠事实表转交本地 AI 做深度工程落地。"
+          ],
+          promptLabel: "搭配星球全文使用的 AI 一键搭建启动词",
+          prompt: "我已经阅读「不干正事儿」星球长文《Google NotebookLM 官方免费知识库加本地 AI：3 小时吃透任何陌生行业的零幻觉 SOP》（官方入口 https://notebooklm.google.com/ ）。接下来我会把 NotebookLM 梳理好的带溯源事实纪要发给你：请你严格基于这些已溯源素材（不得自行脑补未出现的数字与结论），帮我整理成可直接执行的业务 SOP 清单或可运行的单文件 HTML 汇报页，并标明每一项数据的来源编号。",
+          tip: "黄金搭档分工：让 NotebookLM 负责“读厚书 + 查出处不胡说”，让本地 AI 负责“整理文件 + 写脚本 + 做页面”。",
+          keywords: "NotebookLM Gemini Notebook Google 知识库 零幻觉 溯源 研报 SOP"
+        },
+        {
+          id: "tutorial-12",
+          category: "tutorials",
+          tag: "#深度实战教程#",
+          title: "12｜长视频 10 倍速知识蒸馏流水线：21 万 Star 开源神器 yt-dlp 抓字幕加本地 AI 出精读与脚本",
+          summary: "用 21.1 万 Star 开源工具 yt-dlp（v2026.11.23）免下载大视频、只抓公开或自有授权视频的时间轴字幕并清洗成纯文稿，交给本地 AI 出精华笔记与脚本结构。",
+          audience: "所属专栏：行业实战 SOP 流水线｜实拍截图 + 合规研读",
+          steps: [
+            "前往星球查看 yt-dlp 仓库与 2026.11.23 Releases 实拍图，掌握 stable / nightly 更新通道与最小字幕命令；",
+            "使用 --skip-download 配合官方字幕参数仅导出公开或自有授权视频字幕，不白拉几个 G 原片；",
+            "复制下方 AI 搭建蓝图，一键部署字幕去重清洗脚本（clean_subs.py）并自动输出带时间戳的精华拆解。"
+          ],
+          promptLabel: "搭配星球全文使用的 AI 一键搭建启动词",
+          prompt: "我已经阅读「不干正事儿」星球长文《长视频 10 倍速知识蒸馏流水线：21 万 Star 开源神器 yt-dlp 抓字幕加本地 AI 出精读与脚本》（官方仓库 https://github.com/yt-dlp/yt-dlp ）。请帮我在本地建立一个合规学习笔记目录：包含 VTT/SRT 字幕时间轴清洗并合并去重的 Python 脚本 clean_subs.py，以及一套标准笔记输出模板（核心观点、可复用拆解清单、金句与时间点索引）；仅用于我个人的公开课研读与自有素材整理，不下载侵权原片。",
+          tip: "合规底线：仅限个人学习研读公开字幕及自有/获授权素材，严禁搬运他人原片二次上传或绕过付费版权限制。",
+          keywords: "yt-dlp 字幕 提取 清洗 长视频 笔记 知识蒸馏 开源 SOP"
+        },
+        {
+          id: "tutorial-13",
+          category: "tutorials",
+          tag: "#深度实战教程#",
+          title: "13｜装上 32 万 Star 开源工程外挂 Superpowers：让本地 AI 告别瞎写代码，学会先规划再自测验收",
+          summary: "接入 GitHub 32.8 万 Star 的 Superpowers 方法论插件（v7.0.2，MIT），强制 AI 先通过 brainstorming 敲定规格，再按隔离分支与 TDD 逐任务推进验收。",
+          audience: "所属专栏：进阶开发与多 Agent 工程｜实拍截图 + 官方安装命令",
+          steps: [
+            "查看星球长文内的 obra/superpowers 仓库与官方工作流实拍截图，理解“先对话定规格，再分支 TDD”逻辑；",
+            "根据你的主力客户端选择官方安装入口（Claude Code / Codex App / Codex CLI / Antigravity / Cursor）；",
+            "复制下方 AI 搭建蓝图，在新需求启动时触发规范流程：不乱改老代码，先看设计文档与测试计划再动手。"
+          ],
+          promptLabel: "搭配星球全文使用的 AI 一键搭建启动词",
+          prompt: "我已经阅读「不干正事儿」星球长文《装上 32 万 Star 开源工程外挂 Superpowers：让本地 AI 告别瞎写代码，学会先规划再自测验收》（官方仓库 https://github.com/obra/superpowers ）。请先检查我当前开发端是否已安装 Superpowers；若未安装请给我对应版本的准确安装命令，然后用“先问清需求与边界（brainstorming）→ 给出简短可读设计文档 → 等我确认后按最小粒度逐步测试实现”的节奏启动接下来这个任务，禁止未经确认直接乱改大堆文件。",
+          tip: "效率密码：慢就是快——花 3 分钟先和 AI 对齐简短 spec，能省掉后面改坏 10 个文件的返工熬夜。",
+          keywords: "Superpowers obra TDD 规格 工作流 多Agent Claude Codex Antigravity 进阶开发"
         },
 
         /* ===== 5 条 #省钱好物库#（含本地离线工具、开源替代与免费托管方案） ===== */
